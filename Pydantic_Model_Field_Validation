@@ -1,0 +1,41 @@
+
+
+from pydantic import BaseModel , model_validator , EmailStr
+from typing import List , Optional 
+
+
+class Patient(BaseModel):
+    name : str
+    age : int 
+    gender : str
+    Email : EmailStr
+    married : bool
+    medical_history : List[str]
+    allergies : Optional[List[str]] = None
+    contact_number : str
+    emergency_contact : Optional[str] = None
+# model_validator use 
+    @model_validator(mode='after')
+    def validate_emgerency_model(self):
+        if self.age >= 60 and not self.emergency_contact:
+            raise ValueError('Emergency contact is required for patients above 60 years old.')
+        return self
+
+
+def Insert_Patient(patient: Patient):
+
+    print(patient.name)
+    print(patient.age)
+    print(patient.gender)
+    print(patient.Email)
+    print(patient.married)
+    print(patient.medical_history)
+    print(patient.allergies)
+    print(patient.contact_number)
+    print("Patient inserted successfully")
+
+patient_info = {'name':"Apple",'age':62,'gender':'Female','Email':'apple@hdfc.com','married':False,'medical_history':['Diabetes'],'allergies':['Dust'],'contact_number':'1234567890','emergency_contact':'9876543210'}
+
+patient1=Patient(**patient_info)
+
+Insert_Patient(patient1)
