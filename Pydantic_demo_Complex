@@ -1,0 +1,55 @@
+# Little Hard Pydantic model
+
+#Field (fixed)
+#EmailStr or AnyUrl for thier Validation 
+#Optional for optional fields
+# Annotated for adding metadata to fields
+# strict types for strict validation like pydantic by mistake anykind of data that is very problematic
+
+# Define a Pydantic Model 
+from pydantic import BaseModel , Field , AnyUrl , EmailStr 
+from typing import List , Optional , Annotated
+
+class Patient(BaseModel):
+    name : Annotated[str, Field(min_length=2 , max_length=50, title="Patient Name", description="Name of the patient")]
+    age : int 
+    #Email : EmailStr
+    #url : AnyUrl 
+    gender : str
+    weight : Annotated[float, Field(gt=0, strict=True)]
+    married : bool
+    medical_history : List[str]
+    allergies : Optional[List[str]] 
+  # allergies : None
+
+#Function to insert a patient
+
+def Insert_Patient(patient: Patient):
+
+    print(patient.name)
+    print(patient.age)
+    print(patient.gender)
+    print(patient.weight)
+    print(patient.married)
+    print(patient.medical_history)
+    print(patient.allergies)
+    print("Patient inserted successfully")
+
+def Update_Patient(patient: Patient):
+
+    print(patient.name)
+    print(patient.age)
+    print(patient.gender)
+    print(patient.weight)
+    print(patient.married)
+    print(patient.medical_history)
+    print(patient.allergies)
+    print("Patient updated successfully")
+ 
+
+patient_info = {'name':"Apple",'age':25,'gender':'Female','weight':75.2,'married':False,'medical_history':['Diabetes'],'allergies':['Dust']}#'url':'https://example.com','Email':'apple@example.com'
+
+patient1=Patient(**patient_info)
+
+
+Insert_Patient(patient1)
