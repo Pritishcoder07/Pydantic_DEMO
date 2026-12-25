@@ -1,4 +1,5 @@
-
+# Model validator--------
+# # --A model validator in Pydantic is a rule that checks or changes data for a whole model or two or more fields together
 
 from pydantic import BaseModel , model_validator , EmailStr
 from typing import List , Optional 
