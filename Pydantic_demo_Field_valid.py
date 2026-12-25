@@ -18,10 +18,18 @@ class Patient(BaseModel):
 
     @field_validator('Email')
     @classmethod
+  # It is also the way to do  
+   # def email_validator(cls, value):
+    #    if not value.endswith('@gmail.com'):
+     #       raise ValueError("Email must be a Gmail address")
+      #  return value
     def email_validator(cls, value):
-        if not value.endswith('@gmail.com'):
-            raise ValueError("Email must be a Gmail address")
-        return value
+
+       valid_domain = ['hdfc.com','icic.com']
+       domain_name = value.split('@')[-1]
+
+       if domain_name not in valid_domain:
+           raise ValueError(f"Email must be one of the following domains: {', '.join(valid_domain)}") 
 
 def Insert_Patient(patient: Patient):
 
@@ -34,7 +42,7 @@ def Insert_Patient(patient: Patient):
     print(patient.allergies)
     print("Patient inserted successfully")
 
-patient_info = {'name':"Apple",'age':25,'gender':'Female','Email':'apple@gmail.com','married':False,'medical_history':['Diabetes'],'allergies':['Dust']}
+patient_info = {'name':"Apple",'age':25,'gender':'Female','Email':'apple@hdfc.com','married':False,'medical_history':['Diabetes'],'allergies':['Dust']}
 
 patient1=Patient(**patient_info)
 
