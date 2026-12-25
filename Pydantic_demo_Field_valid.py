@@ -1,7 +1,11 @@
 
+# field Validator -  is used to validate the Email field to ensure it ends with '@gmail.com' -----------
+# ------ or to check particular conditions for the field values.
+# Type Conversion - Pydantic automatically converts types when possible,-------
+# ------ such as converting a string to an integer if the field is defined as an int.
+
+
 # Define a Pydantic model with field validation
-# field Validator is used to validate the Email field to ensure it ends with '@gmail.com' 
-# or to check particular conditions for the field values.
 
 from pydantic import BaseModel , field_validator , EmailStr
 from typing import List , Optional 
@@ -31,6 +35,17 @@ class Patient(BaseModel):
        if domain_name not in valid_domain:
            raise ValueError(f"Email must be one of the following domains: {', '.join(valid_domain)}") 
 
+# Type conversion is always present in pydantic not need to use mode ='before' for type conversion but if you want to use it then you can use it. 
+    @field_validator('age',mode ='after')
+    @classmethod   
+    def age_validator(cls, value):
+        if 0 < value < 100:
+            return value
+        else:
+            raise ValueError("More than 100 years old is not allowed")
+        
+
+    
 def Insert_Patient(patient: Patient):
 
     print(patient.name)
